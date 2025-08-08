@@ -1,0 +1,22 @@
+<!-- events/templates/events/home.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Event List</title>
+    <link rel="stylesheet" href="{% static 'events/styles.css' %}">
+</head>
+<body>
+    <h1>Upcoming Events</h1>
+    <ul>
+        {% for event in events %}
+        <li>
+            <strong>{{ event.name }}</strong> - {{ event.date }}<br>
+            {{ event.location }}<br>
+            {{ event.description }}
+        </li>
+        {% empty %}
+        <li>No events found.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
